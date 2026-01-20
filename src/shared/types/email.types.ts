@@ -23,12 +23,23 @@ export interface EmailRecipient {
   email: string;
   name?: string;
   variables?: Record<string, string>;
+  groupId?: string; // 소속 그룹 ID
+}
+
+export interface RecipientGroup {
+  id: string;
+  name: string;
+  description?: string;
+  color: string; // 그룹 색상 (UI 표시용)
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface EmailAttachment {
   id: string;
   filename: string;
-  path: string;
+  path?: string;
+  content?: string; // Base64 encoded content
   size: number;
   mimeType: string;
 }
@@ -52,6 +63,8 @@ export interface EmailData {
   body: string; // HTML
   attachments?: EmailAttachment[];
   replyTo?: string;
+  // 수신자별 변수 (이메일 주소를 키로)
+  recipientVariables?: Record<string, Record<string, string>>;
 }
 
 export interface BulkEmailData {
@@ -60,6 +73,8 @@ export interface BulkEmailData {
   template: EmailTemplate;
   attachments?: EmailAttachment[];
   options: SendOptions;
+  cc?: string[];
+  bcc?: string[];
 }
 
 export interface SendOptions {

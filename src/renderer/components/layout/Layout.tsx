@@ -32,7 +32,7 @@ export const Layout = ({ children, activeTab, onTabChange }: LayoutProps) => {
   return (
     <div
       className={cn(
-        'h-screen flex flex-col overflow-hidden',
+        'h-screen flex flex-col overflow-hidden bg-[#0a0a0a] text-white',
         themeClass,
         fontClass,
         fontSizeClass
@@ -40,7 +40,7 @@ export const Layout = ({ children, activeTab, onTabChange }: LayoutProps) => {
     >
       <Header />
       <TabNav activeTab={activeTab} onTabChange={onTabChange} />
-      <main className="flex-1 overflow-auto bg-background p-6">
+      <main className="flex-1 overflow-auto bg-[#0a0a0a] p-6">
         {children}
       </main>
       <ToastContainer toasts={toasts} onClose={removeToast} />

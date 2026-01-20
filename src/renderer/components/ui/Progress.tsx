@@ -15,9 +15,9 @@ const sizes = {
 };
 
 const variants = {
-  default: 'bg-foreground',
-  success: 'bg-success',
-  error: 'bg-error',
+  default: 'bg-blue-500',
+  success: 'bg-green-500',
+  error: 'bg-red-500',
 };
 
 export const Progress = ({
@@ -33,13 +33,13 @@ export const Progress = ({
     <div className={cn('w-full', className)}>
       {showLabel && (
         <div className="flex justify-between items-center mb-1">
-          <span className="text-sm text-foreground-muted">진행률</span>
-          <span className="text-sm font-medium text-foreground">
+          <span className="text-sm text-[#888]">진행률</span>
+          <span className="text-sm font-medium text-white">
             {Math.round(clampedValue)}%
           </span>
         </div>
       )}
-      <div className={cn('w-full bg-background-tertiary rounded-full overflow-hidden', sizes[size])}>
+      <div className={cn('w-full bg-[#333] rounded-full overflow-hidden', sizes[size])}>
         <div
           className={cn(
             'h-full rounded-full transition-all duration-300 ease-out',

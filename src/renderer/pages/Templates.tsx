@@ -211,7 +211,7 @@ export const Templates = () => {
             <label className="block text-sm font-medium text-foreground-muted mb-1.5">
               본문
             </label>
-            <div className="border border-border rounded-lg overflow-hidden bg-background">
+            <div className="border border-[#333] rounded-lg overflow-hidden">
               <EmailEditor content={body} onChange={setBody} />
             </div>
             <p className="text-sm text-foreground-muted mt-1">
@@ -255,7 +255,7 @@ export const Templates = () => {
             <div>
               <p className="text-sm text-foreground-muted mb-2">본문</p>
               <div
-                className="p-4 bg-white text-black rounded-lg prose prose-sm max-w-none"
+                className="p-4 bg-white text-black rounded-lg prose prose-sm max-w-none email-preview"
                 dangerouslySetInnerHTML={{ __html: previewTemplate.body }}
               />
             </div>

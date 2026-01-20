@@ -45,6 +45,7 @@ export const Settings = () => {
   // 계정 폼 상태
   const [accountForm, setAccountForm] = useState({
     name: '',
+    senderName: '',
     email: '',
     password: '',
     smtpHost: 'smtp.gmail.com',
@@ -66,6 +67,7 @@ export const Settings = () => {
       setEditingAccount(account);
       setAccountForm({
         name: account.name,
+        senderName: account.senderName || '',
         email: account.email,
         password: '', // 비밀번호는 표시하지 않음
         smtpHost: account.smtp.host,
@@ -80,6 +82,7 @@ export const Settings = () => {
       setEditingAccount(null);
       setAccountForm({
         name: '',
+        senderName: '',
         email: '',
         password: '',
         smtpHost: 'smtp.gmail.com',
@@ -113,6 +116,7 @@ export const Settings = () => {
   const handleSaveAccount = () => {
     const accountData = {
       name: accountForm.name,
+      senderName: accountForm.senderName || undefined,
       email: accountForm.email,
       encryptedPassword: accountForm.password, // Main Process에서 암호화
       smtp: {
@@ -266,6 +270,11 @@ export const Settings = () => {
                       <div>
                         <div className="flex items-center gap-2">
                           <p className="font-medium">{account.name}</p>
+                          {account.senderName && (
+                            <span className="px-2 py-0.5 text-xs bg-blue-500/20 text-blue-300 rounded border border-blue-500/30">
+                              {account.senderName}
+                            </span>
+                          )}
                           {account.isDefault && (
                             <span className="px-2 py-0.5 text-xs bg-foreground text-background rounded">
                               기본
@@ -499,13 +508,21 @@ export const Settings = () => {
             />
           </div>
 
-          <Input
-            label="이메일 주소"
-            type="email"
-            placeholder="email@example.com"
-            value={accountForm.email}
-            onChange={(e) => setAccountForm({ ...accountForm, email: e.target.value })}
-          />
+          <div className="grid grid-cols-2 gap-4">
+            <Input
+              label="발신자 이름"
+              placeholder="예: 홍길동 (수신자에게 표시)"
+              value={accountForm.senderName}
+              onChange={(e) => setAccountForm({ ...accountForm, senderName: e.target.value })}
+            />
+            <Input
+              label="이메일 주소"
+              type="email"
+              placeholder="email@example.com"
+              value={accountForm.email}
+              onChange={(e) => setAccountForm({ ...accountForm, email: e.target.value })}
+            />
+          </div>
 
           <Input
             label="앱 비밀번호"

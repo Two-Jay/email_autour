@@ -21,19 +21,19 @@ interface StatCardProps {
 }
 
 const StatCard = ({ title, value, icon, description, trend }: StatCardProps) => (
-  <div className="p-6 rounded-xl border border-border bg-background-secondary">
+  <div className="p-6 rounded-xl border border-[#333] bg-[#141414]">
     <div className="flex items-start justify-between">
       <div>
-        <p className="text-sm text-foreground-muted">{title}</p>
-        <p className="text-3xl font-bold mt-2">{value}</p>
+        <p className="text-sm text-[#888]">{title}</p>
+        <p className="text-3xl font-bold mt-2 text-white">{value}</p>
         {description && (
-          <p className="text-sm text-foreground-muted mt-1">{description}</p>
+          <p className="text-sm text-[#666] mt-1">{description}</p>
         )}
         {trend && (
           <div
             className={cn(
               'flex items-center gap-1 mt-2 text-sm',
-              trend.isPositive ? 'text-success' : 'text-error'
+              trend.isPositive ? 'text-green-500' : 'text-red-500'
             )}
           >
             <TrendingUp className={cn('h-4 w-4', !trend.isPositive && 'rotate-180')} />
@@ -41,7 +41,7 @@ const StatCard = ({ title, value, icon, description, trend }: StatCardProps) => 
           </div>
         )}
       </div>
-      <div className="p-3 rounded-lg bg-background-tertiary">{icon}</div>
+      <div className="p-3 rounded-lg bg-[#1f1f1f] text-[#888]">{icon}</div>
     </div>
   </div>
 );
@@ -65,8 +65,8 @@ export const Dashboard = () => {
     <div className="space-y-6 animate-fade-in">
       {/* 헤더 */}
       <div>
-        <h1 className="text-2xl font-bold">대시보드</h1>
-        <p className="text-foreground-muted mt-1">이메일 발송 현황을 한눈에 확인하세요</p>
+        <h1 className="text-2xl font-bold text-white">대시보드</h1>
+        <p className="text-[#888] mt-1">이메일 발송 현황을 한눈에 확인하세요</p>
       </div>
 
       {/* 통계 카드 */}
@@ -99,48 +99,48 @@ export const Dashboard = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 최근 발송 기록 */}
-        <div className="p-6 rounded-xl border border-border bg-background-secondary">
+        <div className="p-6 rounded-xl border border-[#333] bg-[#141414]">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold">최근 발송 기록</h2>
-            <Clock className="h-5 w-5 text-foreground-muted" />
+            <h2 className="text-lg font-semibold text-white">최근 발송 기록</h2>
+            <Clock className="h-5 w-5 text-[#666]" />
           </div>
           {recentHistory.length > 0 ? (
             <div className="space-y-3">
               {recentHistory.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between p-3 rounded-lg bg-background-tertiary"
+                  className="flex items-center justify-between p-3 rounded-lg bg-[#1a1a1a]"
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={cn(
                         'w-2 h-2 rounded-full',
-                        item.status === 'success' ? 'bg-success' : 'bg-error'
+                        item.status === 'success' ? 'bg-green-500' : 'bg-red-500'
                       )}
                     />
                     <div>
-                      <p className="font-medium truncate max-w-[200px]">{item.subject}</p>
-                      <p className="text-sm text-foreground-muted">
+                      <p className="font-medium truncate max-w-[200px] text-white">{item.subject}</p>
+                      <p className="text-sm text-[#888]">
                         {item.recipients.length}명에게 발송
                       </p>
                     </div>
                   </div>
-                  <span className="text-sm text-foreground-muted">
+                  <span className="text-sm text-[#666]">
                     {formatDate(item.sentAt, 'short')}
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-foreground-muted text-center py-8">
+            <p className="text-[#666] text-center py-8">
               발송 기록이 없습니다.
             </p>
           )}
         </div>
 
         {/* 빠른 액세스 */}
-        <div className="p-6 rounded-xl border border-border bg-background-secondary">
-          <h2 className="text-lg font-semibold mb-4">빠른 액세스</h2>
+        <div className="p-6 rounded-xl border border-[#333] bg-[#141414]">
+          <h2 className="text-lg font-semibold mb-4 text-white">빠른 액세스</h2>
           <div className="grid grid-cols-2 gap-3">
             <QuickAccessCard
               title="템플릿"
@@ -187,15 +187,15 @@ const QuickAccessCard = ({ title, count, icon, description, highlight }: QuickAc
     className={cn(
       'p-4 rounded-lg border transition-colors',
       highlight
-        ? 'border-success bg-success/10'
-        : 'border-border bg-background-tertiary hover:bg-background'
+        ? 'border-green-500/50 bg-green-500/10'
+        : 'border-[#333] bg-[#1a1a1a] hover:bg-[#222]'
     )}
   >
-    <div className="flex items-center gap-2 mb-2">
+    <div className="flex items-center gap-2 mb-2 text-[#888]">
       {icon}
-      <span className="text-sm text-foreground-muted">{title}</span>
+      <span className="text-sm">{title}</span>
     </div>
-    <p className="text-2xl font-bold">{count}</p>
-    <p className="text-xs text-foreground-muted mt-1">{description}</p>
+    <p className="text-2xl font-bold text-white">{count}</p>
+    <p className="text-xs text-[#666] mt-1">{description}</p>
   </div>
 );

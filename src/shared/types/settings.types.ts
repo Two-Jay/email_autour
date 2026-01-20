@@ -8,7 +8,8 @@ export interface AppSettings {
 
 export interface AccountSettings {
   id: string;
-  name: string;
+  name: string; // 계정 관리용 이름 (예: "회사 메일")
+  senderName?: string; // 발신자 이름 (예: "홍길동") - From 헤더에 표시
   email: string;
   encryptedPassword: string;
   smtp: SMTPSettings;
@@ -89,8 +90,8 @@ export const SMTP_PRESETS = {
   },
   naver: {
     host: 'smtp.naver.com',
-    port: 587,
-    secure: false,
+    port: 465,
+    secure: true,
   },
   daum: {
     host: 'smtp.daum.net',

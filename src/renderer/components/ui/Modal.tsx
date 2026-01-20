@@ -63,20 +63,20 @@ export const Modal = ({
       {/* 모달 컨텐츠 */}
       <div
         className={cn(
-          'relative w-full mx-4 bg-background-secondary rounded-xl shadow-2xl animate-slide-up',
-          'border border-border',
+          'relative w-full mx-4 bg-[#1a1a1a] rounded-xl shadow-2xl animate-slide-up',
+          'border border-[#333]',
           sizes[size]
         )}
       >
         {/* 헤더 */}
         {(title || showCloseButton) && (
-          <div className="flex items-center justify-between p-4 border-b border-border">
+          <div className="flex items-center justify-between p-4 border-b border-[#333]">
             <div>
               {title && (
-                <h2 className="text-lg font-semibold text-foreground">{title}</h2>
+                <h2 className="text-lg font-semibold text-white">{title}</h2>
               )}
               {description && (
-                <p className="text-sm text-foreground-muted mt-1">{description}</p>
+                <p className="text-sm text-[#888] mt-1">{description}</p>
               )}
             </div>
             {showCloseButton && (
@@ -126,7 +126,7 @@ export const ConfirmDialog = ({
 }: ConfirmDialogProps) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} size="sm">
-      <p className="text-foreground-muted mb-6">{message}</p>
+      <p className="text-[#888] mb-6">{message}</p>
       <div className="flex justify-end gap-3">
         <Button variant="secondary" onClick={onClose} disabled={loading}>
           {cancelText}

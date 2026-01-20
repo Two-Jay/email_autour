@@ -17,14 +17,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-sm font-medium text-foreground-muted mb-1.5"
+            className="block text-sm font-medium text-[#888] mb-1.5"
           >
             {label}
           </label>
         )}
         <div className="relative">
           {leftIcon && (
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground-muted">
+            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#666]">
               {leftIcon}
             </div>
           )}
@@ -32,26 +32,26 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              'w-full rounded-lg border border-border bg-background-secondary px-4 py-2',
-              'text-foreground placeholder:text-foreground-muted',
-              'focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent',
+              'w-full rounded-lg border border-[#333] bg-[#1a1a1a] px-4 py-2.5',
+              'text-white placeholder:text-[#555]',
+              'focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent',
               'disabled:opacity-50 disabled:cursor-not-allowed',
               'transition-colors',
               leftIcon && 'pl-10',
               rightIcon && 'pr-10',
-              error && 'border-error focus:ring-error',
+              error && 'border-red-500 focus:ring-red-500',
               className
             )}
             {...props}
           />
           {rightIcon && (
-            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground-muted">
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666]">
               {rightIcon}
             </div>
           )}
         </div>
         {error && (
-          <p className="mt-1.5 text-sm text-error">{error}</p>
+          <p className="mt-1.5 text-sm text-red-500">{error}</p>
         )}
       </div>
     );

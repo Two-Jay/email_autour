@@ -11,10 +11,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants = {
-  primary: 'bg-foreground text-background hover:bg-foreground/90',
-  secondary: 'bg-background-secondary text-foreground hover:bg-background-tertiary border border-border',
-  ghost: 'bg-transparent text-foreground hover:bg-background-secondary',
-  danger: 'bg-error text-white hover:bg-error/90',
+  primary: 'bg-white text-[#0a0a0a] hover:bg-[#e5e5e5] font-semibold',
+  secondary: 'bg-[#1f1f1f] text-white hover:bg-[#2a2a2a] border border-[#333]',
+  ghost: 'bg-transparent text-[#ccc] hover:bg-[#1f1f1f] hover:text-white',
+  danger: 'bg-red-500 text-white hover:bg-red-600',
 };
 
 const sizes = {

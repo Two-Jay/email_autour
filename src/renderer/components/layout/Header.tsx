@@ -1,54 +1,70 @@
-import { Minus, Square, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { api } from '@/lib/api';
+import { Mail, Send, Loader2 } from 'lucide-react';
+import { useEmailStore } from '@/stores';
 
 interface HeaderProps {
   className?: string;
 }
 
 export const Header = ({ className }: HeaderProps) => {
-  const handleMinimize = () => api.window.minimize();
-  const handleMaximize = () => api.window.maximize();
-  const handleClose = () => api.window.close();
+  const { isSending, sendingInfo, sendProgress } = useEmailStore();
 
   return (
     <header
       className={cn(
-        'h-12 flex items-center justify-between px-4 border-b border-border bg-background-secondary drag-region',
+        'h-14 flex items-center justify-between px-5 border-b border-[#333] bg-[#0f0f0f]',
         className
       )}
     >
-      {/* 로고 */}
-      <div className="flex items-center gap-2 no-drag">
-        <div className="w-6 h-6 rounded bg-foreground flex items-center justify-center">
-          <span className="text-background text-xs font-bold">E</span>
+      <div className="flex items-center gap-3">
+        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg">
+          <Mail className="h-4 w-4 text-white" />
         </div>
-        <span className="font-semibold text-foreground">Email Autour</span>
+        <div>
+          <span className="font-bold text-white text-lg tracking-tight">Email Autour</span>
+          <span className="ml-2 text-xs text-[#666] font-medium">대량 이메일 발송 시스템</span>
+        </div>
       </div>
-
-      {/* 윈도우 컨트롤 (Windows/Linux) */}
-      {process.platform !== 'darwin' && (
-        <div className="flex items-center no-drag">
-          <button
-            onClick={handleMinimize}
-            className="p-2 hover:bg-background-tertiary rounded transition-colors"
-          >
-            <Minus className="h-4 w-4" />
-          </button>
-          <button
-            onClick={handleMaximize}
-            className="p-2 hover:bg-background-tertiary rounded transition-colors"
-          >
-            <Square className="h-3.5 w-3.5" />
-          </button>
-          <button
-            onClick={handleClose}
-            className="p-2 hover:bg-error hover:text-white rounded transition-colors"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-      )}
+      
+      <div className="flex items-center gap-3">
+        {/* 발송 진행 상태 표시 */}
+        {isSending && sendingInfo && (
+          <div className="flex items-center gap-3 px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/30">
+            <div className="flex items-center gap-2">
+              <Loader2 className="h-4 w-4 text-blue-400 animate-spin" />
+              <Send className="h-4 w-4 text-blue-400" />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-xs text-blue-300 font-medium">
+                {sendingInfo.type === 'bulk' ? '대량 발송 중...' : '발송 중...'}
+              </span>
+              <span className="text-xs text-blue-400/70 truncate max-w-[150px]">
+                {sendingInfo.subject}
+              </span>
+            </div>
+            {sendProgress && sendingInfo.type === 'bulk' && (
+              <div className="flex items-center gap-2">
+                <div className="w-24 h-2 bg-[#1f1f1f] rounded-full overflow-hidden">
+                  <div 
+                    className="h-full bg-blue-500 transition-all duration-300"
+                    style={{ width: `${sendProgress.percentage}%` }}
+                  />
+                </div>
+                <span className="text-xs text-blue-400 font-mono min-w-[60px] text-right">
+                  {sendProgress.percentage.toFixed(1)}%
+                </span>
+                <span className="text-xs text-blue-300 font-mono">
+                  {sendProgress.sent + sendProgress.failed}/{sendProgress.total}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+        
+        <span className="px-2.5 py-1 rounded-full bg-[#1f1f1f] text-[#888] text-xs font-medium border border-[#333]">
+          v1.0.0
+        </span>
+      </div>
     </header>
   );
 };
